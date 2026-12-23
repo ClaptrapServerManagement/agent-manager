@@ -1,0 +1,15 @@
+[Unit]
+Description=Meldet Agent als ON und STOPPING
+Wants=network-online.target
+After=network-online.target agent-boot.service multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=/opt/agent-maanger/agent.env
+ExecStart=-/opt/agent-manager/report.sh ON
+ExecStop=-/opt/agent-manager/report.sh STOPPING
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
