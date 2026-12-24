@@ -1,5 +1,5 @@
 #!/bin/sh
-# Aufruf als root: ./install.sh
+# Aufruf als root: sudo sh install.sh
 set -e
 
 API_URL="http://190.168.211.181:800"
